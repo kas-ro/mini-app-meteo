@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mini App Météo</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1>🌤️ Mini App Météo</h1>
+      <p class="subtitle">Tape une ville (ex: Abidjan) et obtiens la météo instantanément.</p>
+      <form id="search-form" class="search">
+        <input id="city-input" type="text" placeholder="Rechercher une ville..." aria-label="Ville" required />
+        <button type="submit" class="btn">Chercher</button>
+      </form>
+    </header>
+
+    <section id="card" class="card hidden" aria-live="polite">
+      <div class="card-top">
+        <div>
+          <h2 id="city-name"></h2>
+          <p id="weather-desc" class="muted"></p>
+        </div>
+        <div class="temp-wrap">
+          <span id="temp" class="temp">--°C</span>
+        </div>
+      </div>
+      <div class="grid">
+        <div class="stat">
+          <span class="label">Humidité</span>
+          <span id="humidity" class="value">--%</span>
+        </div>
+        <div class="stat">
+          <span class="label">Vent</span>
+          <span id="wind" class="value">-- km/h</span>
+        </div>
+      </div>
+    </section>
+
+    <p id="hint" class="hint">Astuce: autorise la géolocalisation pour préremplir ta ville.</p>
+  </main>
+
+  <footer class="footer">
+    <small>Propulsé par <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open‑Meteo</a> — Aucune clé API requise.</small>
+  </footer>
+
+  <script src="./script.js"></script>
+</body>
+</html>
